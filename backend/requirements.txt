@@ -1,0 +1,10 @@
+fastapi==0.166.0
+pydantic==2.14.4
+python-multipart==0.0.34
+uvicorn[standard]==0.56.0
+python-dotenv==1.2.4
+numpy==2.3.5
+scipy==1.18.0
+trimesh==5.0.0
+boto3==1.45.0
+pillow==13.0.0

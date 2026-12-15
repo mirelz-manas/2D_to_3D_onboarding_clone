@@ -1,0 +1,102 @@
+{
+  "_comment": "Static fixtures for the mock generation API. Assets are auto-discovered from category folders (any top-level folder holding .glb files); this file only describes the pre-saved model images and the pre-made 2D->2D outputs.",
+  "categories": {
+    "rings": {
+      "label": "Rings",
+      "singular": "Ring",
+      "default_true_size_m": 0.0175,
+      "size_hint": "Inner diameter of the band"
+    },
+    "earrings": {
+      "label": "Earrings",
+      "singular": "Earring",
+      "default_true_size_m": 0.025,
+      "size_hint": "Overall drop length, post to tip"
+    }
+  },
+  "model_images": [
+    {
+      "id": "hand-open-palm-01",
+      "file": "ring_model.png",
+      "category": "rings",
+      "label": "Open hand",
+      "detail": "Back of hand, fingers spread, studio grey"
+    },
+    {
+      "id": "profile-ear-01",
+      "file": "earring_model.jpeg",
+      "category": "earrings",
+      "label": "Three-quarter profile",
+      "detail": "Ear exposed, hair tied back, soft daylight"
+    },
+    {
+      "id": "hand-dorsal-02",
+      "file": "ring_model_2.jpeg",
+      "category": "rings",
+      "label": "Relaxed hand",
+      "detail": "Back of hand on dark satin, fingers together"
+    },
+    {
+      "id": "profile-ear-02",
+      "file": "earring_model_2.jpeg",
+      "category": "earrings",
+      "label": "Side profile",
+      "detail": "Short hair, ear fully exposed, neutral backdrop"
+    }
+  ],
+  "outputs": [
+    {
+      "model_image": "profile-ear-01",
+      "asset": "*",
+      "file": "model_with_earring.jpg",
+      "synthetic": false
+    },
+    {
+      "model_image": "hand-open-palm-01",
+      "asset": "*",
+      "file": "hand_with_ring.jpg",
+      "synthetic": false
+    },
+    {
+      "model_image": "hand-dorsal-02",
+      "asset": "rings--2_markers",
+      "file": "ring_model_2_with_2_markers.jpg",
+      "synthetic": false
+    },
+    {
+      "model_image": "hand-dorsal-02",
+      "asset": "rings--4_markers",
+      "file": "ring_model_2_with_4_markers.jpg",
+      "synthetic": false
+    },
+    {
+      "model_image": "profile-ear-02",
+      "asset": "earrings--ks_196088031873_hoop",
+      "file": "earring_model_2_with_hoop.jpg",
+      "synthetic": false
+    },
+    {
+      "model_image": "profile-ear-02",
+      "asset": "earrings--ks_196088627076_stud",
+      "file": "earring_model_2_with_stud.jpg",
+      "synthetic": false
+    }
+  ],
+  "asset_overrides": {
+    "_comment": "Optional per-asset display name and suggested true size (metres), keyed by asset id (<folder>--<file stem>). Unlisted assets get a name derived from the file name and the category default size.",
+    "rings--2_markers": {
+      "name": "Emerald-Cut Double Band"
+    },
+    "rings--4_markers": {
+      "name": "Toi et Moi Bypass Ring"
+    },
+    "earrings--ks_196088031873_hoop": {
+      "name": "Heart Drop Huggie",
+      "default_true_size_m": 0.0202
+    },
+    "earrings--ks_196088627076_stud": {
+      "name": "Cushion Gem Stud",
+      "default_true_size_m": 0.005
+    }
+  }
+}

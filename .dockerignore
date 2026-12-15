@@ -1,0 +1,15 @@
+# Never in the image: secrets, local state, tooling
+**/.env
+**/.env.*
+backend/secrets/
+backend/storage/
+backend/.venv/
+backend/dev/
+backend/requirements-dev.txt
+**/__pycache__/
+**/node_modules/
+frontend/
+andes-web-tools/
+.claude/
+.git/
+*.md

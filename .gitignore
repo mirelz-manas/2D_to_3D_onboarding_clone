@@ -1,0 +1,28 @@
+# dependencies / builds
+node_modules/
+frontend/dist/
+backend/.venv/
+__pycache__/
+*.pyc
+
+# runtime data (uploads, jobs, users, sessions, generated models)
+backend/storage/
+
+# secrets
+backend/secrets/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secret.json
+
+# separate monorepo, only used as a reference for the try-on API
+andes-web-tools/
+
+# local tooling
+.claude/settings.local.json
+*.log
+.DS_Store
+.idea/
+.vscode/
