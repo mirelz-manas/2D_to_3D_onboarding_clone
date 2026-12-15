@@ -1,13 +1,13 @@
 # Atelier: jewellery asset studio
 
+**Live:** https://d1y4s1ak0noi6j.cloudfront.net (login required; runs on AWS Lambda behind CloudFront, see [DEPLOY.md](DEPLOY.md))
+
 A prototype that turns jewellery photos into true-to-scale 3D models and on-model images, and lets you try a piece on live through your camera.
 
 - **2D → 3D:** reference photos go to [Meshy](https://docs.meshy.ai). The returned GLB gets try-on markers and opens in a 360° viewer.
 - **2D → 2D:** places the piece on a model photo (a catalogue photo or your own) through a try-on image API, with a before/after slider.
 - **Live try-on:** MediaPipe hand and face tracking puts the 3D ring or earring on your webcam feed. Capture a frame and save it as a PNG.
 - **Sign-in:** username and password login with "Remember me". Optional per-user daily limits on paid jobs (off by default).
-
-**Live deployment:** AWS Lambda behind CloudFront: https://d1y4s1ak0noi6j.cloudfront.net (login required). See [DEPLOY.md](DEPLOY.md).
 
 **Stack:** FastAPI (Python) backend · React + TypeScript + Vite frontend · three.js · MediaPipe.
 

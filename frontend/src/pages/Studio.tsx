@@ -73,7 +73,7 @@ export default function Studio() {
           setTask(saved.task ?? '3d')
           setOwnModels(saved.ownModels ?? [])
           setOwnPlaced(saved.ownPlaced ?? null)
-          // Jobs live in backend memory; silently forget them if the server restarted.
+          // Resume polling saved jobs (they are kept in the backend store); forget any it no longer has.
           if (saved.job3d) pollJob<ThreeDOutput>(saved.job3d, setJob3d, abort.current.signal).catch(() => setJob3d(null))
           if (saved.job2d) pollJob<TwoDOutput>(saved.job2d, setJob2d, abort.current.signal).catch(() => setJob2d(null))
         }
