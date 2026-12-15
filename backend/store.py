@@ -213,7 +213,14 @@ class AwsStore(Store):
 
         self._boto3 = boto3
         cfg = Config(signature_version="s3v4", retries={"mode": "standard", "max_attempts": 5})
-        self.s3 = boto3.client("s3", config=cfg)
+        # Signed links must use the regional host (bucket.s3.<region>.amazonaws.com): the global
+        # host answers a new bucket outside us-east-1 with redirects, which break browser uploads.
+        region = os.environ.get("AWS_REGION") or os.environ.get("AWS_DEFAULT_REGION")
+        if region and not os.environ.get("AWS_ENDPOINT_URL"):   # a custom endpoint is a local fake (tests)
+            self.s3 = boto3.client("s3", region_name=region, endpoint_url=f"https://s3.{region}.amazonaws.com",
+                                   config=cfg.merge(Config(s3={"addressing_style": "virtual"})))
+        else:
+            self.s3 = boto3.client("s3", config=cfg)
         self.ddb = boto3.client("dynamodb", config=cfg)
         self.table, self.bucket = table, bucket
         self.cache = Path(os.environ.get("ATELIER_CACHE", "/tmp/atelier"))

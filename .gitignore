@@ -16,6 +16,7 @@ backend/secrets/
 *.pem
 *.key
 secret.json
+3d_onboarding_clone-deploy.sh
 
 # separate monorepo, only used as a reference for the try-on API
 andes-web-tools/

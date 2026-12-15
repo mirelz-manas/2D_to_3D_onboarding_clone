@@ -2,6 +2,7 @@
 **/.env
 **/.env.*
 backend/secrets/
+3d_onboarding_clone-deploy.sh
 backend/storage/
 backend/.venv/
 backend/dev/

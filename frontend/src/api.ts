@@ -104,7 +104,8 @@ export interface TwoDOutput {
 export interface Me {
   user: string
   /** Paid jobs used today (UTC) and the daily limit, per kind. */
-  quota: Record<'3d' | '2d', { used: number; limit: number }>
+  /** limit null = no daily limit for that kind of job */
+  quota: Record<'3d' | '2d', { used: number; limit: number | null }>
 }
 
 /** Fired after a paid job starts, so the header's remaining-jobs count refreshes. */

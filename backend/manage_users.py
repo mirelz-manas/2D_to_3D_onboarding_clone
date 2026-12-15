@@ -6,7 +6,9 @@
   python manage_users.py list
 
 A new password is written to backend/secrets/<username>.password.txt (readable only by you)
-and is never printed. Hand it over through a password manager, then delete that file.
+and is never printed; against AWS (TABLE and DATA_BUCKET set) to <username>.aws.password.txt,
+so the local and deployed passwords never overwrite each other. Hand it over through a
+password manager, then delete that file.
 """
 
 from __future__ import annotations
@@ -31,7 +33,8 @@ def new_password() -> str:
 
 def write_secret(username: str, password: str) -> Path:
     SECRETS.mkdir(mode=0o700, exist_ok=True)
-    p = SECRETS / f"{username}.password.txt"
+    on_aws = os.environ.get("TABLE") and os.environ.get("DATA_BUCKET")
+    p = SECRETS / f"{username}{'.aws' if on_aws else ''}.password.txt"
     fd = os.open(p, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
     with os.fdopen(fd, "w") as f:
         f.write(f"username: {username}\npassword: {password}\n")

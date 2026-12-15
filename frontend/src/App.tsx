@@ -69,7 +69,13 @@ function useQuota() {
 function Shell({ user, onSignOut }: { user: string; onSignOut: () => void }) {
   const gen = useGenerator()
   const quota = useQuota()
-  const left = (k: '3d' | '2d') => (quota ? Math.max(0, quota[k].limit - quota[k].used) : null)
+  // only kinds with a daily limit are shown; with none, the chip is hidden
+  const limited = quota
+    ? (['3d', '2d'] as const).flatMap((k) => {
+        const { limit, used } = quota[k]
+        return limit === null ? [] : [`${Math.max(0, limit - used)}/${limit} ${k.toUpperCase()}`]
+      })
+    : []
   return (
     <BrowserRouter>
       <header className="topbar">
@@ -89,9 +95,9 @@ function Shell({ user, onSignOut }: { user: string; onSignOut: () => void }) {
               <i className="dot dot--live" /> 3D: {gen.g3 === 'meshy' ? 'Meshy live' : 'mock'} · 2D: {gen.g2 === 'tryon' ? 'try-on API live' : 'saved results'}
             </span>
           )}
-          {quota && (
+          {limited.length > 0 && (
             <span className="chip chip--outline topbar__quota" title="Paid jobs you can still start today (resets 00:00 UTC)">
-              Left today: {left('3d')}/{quota['3d'].limit} 3D · {left('2d')}/{quota['2d'].limit} 2D
+              Left today: {limited.join(' · ')}
             </span>
           )}
           <span className="topbar__user" title="Signed in">
